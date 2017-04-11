@@ -2,7 +2,7 @@
 
 ## 1  Install Keras with MXNet backend
 
-`Warning` Keras with MXNet backend is still in experimental phase. You can view a list of known issues [here](https://github.com/dmlc/keras/issues).
+`Warning` Keras with MXNet backend is still in experimental phase. You can view a list of known issues and missing functionalities [here](https://github.com/dmlc/keras/issues).
 
 Steps involved
 1. Install Keras dependencies - Numpy, Nose, Tensorflow and Theano
@@ -30,11 +30,13 @@ Steps involved
 
 ### 1.3  Install MXNet from source
 
-`Note` You need to install MXNet from latest codebase to get Keras working with MXNet backend. 
+`Note` You need to install MXNet from latest source code to get Keras working with MXNet backend. 
 
-Follow instructions from here to install MXNet from source - [http://mxnet.io/get_started/build_from_source.html](http://mxnet.io/get_started/build_from_source.html)
+Follow below installation instructions to build MXNet from source:
+* [Ubuntu](http://mxnet.io/get_started/ubuntu_setup.html#standard-installation)
+* [MacOS](http://mxnet.io/get_started/osx_setup.html)
 
-## 2  Step Configure Keras backend
+## 2 Configure Keras backend
 
 You should set Keras backend to 'mxnet' to run your Keras code with MXNet backend. You can either set the environment variable or edit the keras config file.
 
@@ -45,9 +47,9 @@ Option 1 - Set environment variable
 ```
 Option 2 - Edit keras config file
 
-Open *~/.keras/keras.json* file and set *backend=mxnet*.
+Open "*~/.keras/keras.json*" file and set "*backend=mxnet*".
 
-## 3  Validate installation
+## 3  Validate Installation
 
 You can validate the installation by trying to import Keras in Python terminal and verifying that Keras is using *mxnet* backend.
  
