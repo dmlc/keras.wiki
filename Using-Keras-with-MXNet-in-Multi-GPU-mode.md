@@ -1,2 +1,130 @@
-Coming soon..
-In this wiki, we will be going through an example for using Keras with MXNet backend in multi-GPU mode.
+# Overview
+
+In this tutorial, we will be using [Keras](https://keras.io/), with MXNet backend, on a GPU machine, to train a Convolutional Neural Network (CNN) model on [CIFAR10 small images dataset](https://www.cs.toronto.edu/~kriz/cifar.html).
+
+The main objective of this tutorial is to show how to use multiple GPUs for training the neural network using Keras with MXNet backend.
+
+# Prerequisites
+
+1. GPU machine with CUDA and cuDNN installed
+2. Keras
+3. MXNet with GPU support
+
+Follow the step by step instructions [here](https://github.com/dmlc/keras/wiki/Installation) to set up the prerequisites.
+
+# Prepare the Data
+
+CIFAR10 is a dataset of 50,000 32x32 color training images, labeled over 10 categories, and 10,000 test images. Load CIFAR10 dataset using keras's [*dataset*](https://keras.io/datasets/#cifar10-small-image-classification) utility.
+
+We will be using [*categorical cross entropy*](https://keras.io/losses/#categorical_crossentropy) to calculate the loss during model training. Convert integer representation of 10 categories, in the train and test dataset, to binary representation using [*to_categorical*](https://keras.io/utils/#to_categorical). 
+
+```python
+    import keras
+    from keras.datasets import cifar10
+    
+    num_classes = 10
+
+    # The data, shuffled and split between train and test sets
+    (x_train, y_train), (x_test, y_test) = cifar10.load_data()
+
+    # Convert class vectors to binary class matrices.
+    y_train = keras.utils.to_categorical(y_train, num_classes)
+    y_test = keras.utils.to_categorical(y_test, num_classes)
+```
+
+# Build the Model
+
+Build a sequential model with 3 layers (1 input layer, 1 hidden layer, and 1 output layer).
+```python
+    model = Sequential()
+
+    model.add(Conv2D(32, (3, 3), padding='same',
+                 input_shape=x_train.shape[1:]))
+    model.add(Activation('relu'))
+    model.add(Conv2D(32, (3, 3)))
+    model.add(Activation('relu'))
+    model.add(MaxPooling2D(pool_size=(2, 2)))
+    model.add(Dropout(0.25))
+
+    model.add(Conv2D(64, (3, 3), padding='same'))
+    model.add(Activation('relu'))
+    model.add(Conv2D(64, (3, 3)))
+    model.add(Activation('relu'))
+    model.add(MaxPooling2D(pool_size=(2, 2)))
+    model.add(Dropout(0.25))
+
+    model.add(Flatten())
+    model.add(Dense(512))
+    model.add(Activation('relu'))
+    model.add(Dropout(0.5))
+    model.add(Dense(num_classes))
+    model.add(Activation('softmax'))
+```
+
+# Compile the Model with Multi-GPU support
+
+You can easily use multiple GPUs for training with Keras using MXNet backend, by compiling the model with  `context` parameter having a list of GPU IDs. MXNet will fetch this `context` and use specified GPUs during training the model.
+
+Example, for training with 4 GPUs, we compile the model with *context* set to a list - *[gpu(0), gpu(1), gpu(2), gpu(3)]*
+
+```python
+    # Initiate RMSprop optimizer
+    opt = keras.optimizers.rmsprop(lr=0.0001, decay=1e-6)
+    
+    # Prepare GPU list to be used in training
+    NUM_GPU = 4
+    gpu_list = []
+    for i in range(NUM_GPU):
+        gpu_list.append('gpu(i)' % i)
+
+    # Let's train the model using RMSprop. Specify context with list of GPU IDs to be used during training.
+    model.compile(loss='categorical_crossentropy',
+              optimizer=opt,
+              metrics=['accuracy'], context=gpu_list)
+```
+
+# Train the Model
+
+Most deep learning models dealing with images requires some form of image augmentation (modifying the image) techniques on training data for better accuracy, convergence and various other advantages for a good training process. Keras exposes a powerful collection of image augmentation techniques via *[ImageDataGenerator](https://keras.io/preprocessing/image/#imagedatagenerator)* class. *ImageDataGenerator* augments the image during the training process i.e., it performs just-in-time image augmentation and feed the augmented image to the network.
+
+We first create 'datagen' object of type *ImageDataGenerator* by specifying a set of image augmentations to perform on CIFAR training data images. Example - width_shift, height_shift, random_flip.
+
+Data generator is then *fit* on to the training data followed by using *flow()* function of *ImageDataGenerator* to iterate over training data in batches for the given *batch_size* during model training process.
+
+```python
+    from keras.preprocessing.image import ImageDataGenerator
+    
+    batch_size = 32
+    epochs = 200
+    
+    # This will do preprocessing and realtime data augmentation:
+    x_train = x_train.astype('float32')
+    x_test = x_test.astype('float32')
+    x_train /= 255
+    x_test /= 255    
+    datagen = ImageDataGenerator(
+        featurewise_center=False,  # set input mean to 0 over the dataset
+        samplewise_center=False,  # set each sample mean to 0
+        featurewise_std_normalization=False,  # divide inputs by std of the dataset
+        samplewise_std_normalization=False,  # divide each input by its std
+        zca_whitening=False,  # apply ZCA whitening
+        rotation_range=0,  # randomly rotate images in the range (degrees, 0 to 180)
+        width_shift_range=0.1,  # randomly shift images horizontally (fraction of total width)
+        height_shift_range=0.1,  # randomly shift images vertically (fraction of total height)
+        horizontal_flip=True,  # randomly flip images
+        vertical_flip=False)  # randomly flip images
+
+    # Compute quantities required for feature-wise normalization
+    # (std, mean, and principal components if ZCA whitening is applied).
+    datagen.fit(x_train)
+
+    # Fit the model on the batches generated by datagen.flow().
+    model.fit_generator(datagen.flow(x_train, y_train,
+                                     batch_size=batch_size),
+                        steps_per_epoch=x_train.shape[0] // batch_size,
+                        epochs=epochs,
+                        validation_data=(x_test, y_test))
+```
+
+# References
+* This tutorial references code from [keras/examples/cifar10_cnn.py](https://github.com/fchollet/keras/blob/master/examples/cifar10_cnn.py)
