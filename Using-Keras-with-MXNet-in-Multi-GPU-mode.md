@@ -28,46 +28,47 @@ CIFAR10 is a dataset of 50,000 32x32 color training images, labeled over 10 cate
 We will be using [*categorical cross entropy*](https://keras.io/losses/#categorical_crossentropy) to calculate the loss during model training. Convert integer representation of 10 categories, in the train and test dataset, to binary representation using [*to_categorical*](https://keras.io/utils/#to_categorical). 
 
 ```python
-    import keras
-    from keras.datasets import cifar10
-    
-    num_classes = 10
+import keras
+from keras.datasets import cifar10
 
-    # The data, shuffled and split between train and test sets
-    (x_train, y_train), (x_test, y_test) = cifar10.load_data()
+num_classes = 10
 
-    # Convert class vectors to binary class matrices.
-    y_train = keras.utils.to_categorical(y_train, num_classes)
-    y_test = keras.utils.to_categorical(y_test, num_classes)
+# The data, shuffled and split between train and test sets
+(x_train, y_train), (x_test, y_test) = cifar10.load_data()
+
+# Convert class vectors to binary class matrices.
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
 ```
 
 # Build the Model
 
 Build a sequential model with 3 layers (1 input layer, 1 hidden layer, and 1 output layer).
+
 ```python
-    model = Sequential()
+model = Sequential()
 
-    model.add(Conv2D(32, (3, 3), padding='same',
+model.add(Conv2D(32, (3, 3), padding='same',
                  input_shape=x_train.shape[1:]))
-    model.add(Activation('relu'))
-    model.add(Conv2D(32, (3, 3)))
-    model.add(Activation('relu'))
-    model.add(MaxPooling2D(pool_size=(2, 2)))
-    model.add(Dropout(0.25))
+model.add(Activation('relu'))
+model.add(Conv2D(32, (3, 3)))
+model.add(Activation('relu'))
+model.add(MaxPooling2D(pool_size=(2, 2)))
+model.add(Dropout(0.25))
 
-    model.add(Conv2D(64, (3, 3), padding='same'))
-    model.add(Activation('relu'))
-    model.add(Conv2D(64, (3, 3)))
-    model.add(Activation('relu'))
-    model.add(MaxPooling2D(pool_size=(2, 2)))
-    model.add(Dropout(0.25))
+model.add(Conv2D(64, (3, 3), padding='same'))
+model.add(Activation('relu'))
+model.add(Conv2D(64, (3, 3)))
+model.add(Activation('relu'))
+model.add(MaxPooling2D(pool_size=(2, 2)))
+model.add(Dropout(0.25))
 
-    model.add(Flatten())
-    model.add(Dense(512))
-    model.add(Activation('relu'))
-    model.add(Dropout(0.5))
-    model.add(Dense(num_classes))
-    model.add(Activation('softmax'))
+model.add(Flatten())
+model.add(Dense(512))
+model.add(Activation('relu'))
+model.add(Dropout(0.5))
+model.add(Dense(num_classes))
+model.add(Activation('softmax'))
 ```
 
 # Compile the Model with Multi-GPU support
@@ -77,17 +78,17 @@ You can easily use multiple GPUs for training with Keras using MXNet backend, by
 Example, for training with 4 GPUs, we compile the model with *context* set to a list - *[gpu(0), gpu(1), gpu(2), gpu(3)]*
 
 ```python
-    # Initiate RMSprop optimizer
-    opt = keras.optimizers.rmsprop(lr=0.0001, decay=1e-6)
+# Initiate RMSprop optimizer
+opt = keras.optimizers.rmsprop(lr=0.0001, decay=1e-6)
     
-    # Prepare GPU list to be used in training
-    NUM_GPU = 4
-    gpu_list = []
-    for i in range(NUM_GPU):
-        gpu_list.append('gpu(i)' % i)
+# Prepare GPU list to be used in training
+NUM_GPU = 4
+gpu_list = []
+for i in range(NUM_GPU):
+    gpu_list.append('gpu(i)' % i)
 
-    # Let's train the model using RMSprop. Specify context with list of GPU IDs to be used during training.
-    model.compile(loss='categorical_crossentropy',
+# Let's train the model using RMSprop. Specify context with list of GPU IDs to be used during training.
+model.compile(loss='categorical_crossentropy',
               optimizer=opt,
               metrics=['accuracy'], context=gpu_list)
 ```
@@ -101,17 +102,17 @@ We first create 'datagen' object of type *ImageDataGenerator* by specifying a se
 Data generator is then *fit* on to the training data followed by using *flow()* function of *ImageDataGenerator* to iterate over training data in batches for the given *batch_size* during model training process.
 
 ```python
-    from keras.preprocessing.image import ImageDataGenerator
-    
-    batch_size = 32
-    epochs = 200
-    
-    # This will do preprocessing and realtime data augmentation:
-    x_train = x_train.astype('float32')
-    x_test = x_test.astype('float32')
-    x_train /= 255
-    x_test /= 255    
-    datagen = ImageDataGenerator(
+from keras.preprocessing.image import ImageDataGenerator
+
+batch_size = 32
+epochs = 200
+
+# This will do preprocessing and realtime data augmentation:
+x_train = x_train.astype('float32')
+x_test = x_test.astype('float32')
+x_train /= 255
+x_test /= 255    
+datagen = ImageDataGenerator(
         featurewise_center=False,  # set input mean to 0 over the dataset
         samplewise_center=False,  # set each sample mean to 0
         featurewise_std_normalization=False,  # divide inputs by std of the dataset
@@ -123,12 +124,12 @@ Data generator is then *fit* on to the training data followed by using *flow()* 
         horizontal_flip=True,  # randomly flip images
         vertical_flip=False)  # randomly flip images
 
-    # Compute quantities required for feature-wise normalization
-    # (std, mean, and principal components if ZCA whitening is applied).
-    datagen.fit(x_train)
+# Compute quantities required for feature-wise normalization
+# (std, mean, and principal components if ZCA whitening is applied).
+datagen.fit(x_train)
 
-    # Fit the model on the batches generated by datagen.flow().
-    model.fit_generator(datagen.flow(x_train, y_train,
+# Fit the model on the batches generated by datagen.flow().
+model.fit_generator(datagen.flow(x_train, y_train,
                                      batch_size=batch_size),
                         steps_per_epoch=x_train.shape[0] // batch_size,
                         epochs=epochs,
