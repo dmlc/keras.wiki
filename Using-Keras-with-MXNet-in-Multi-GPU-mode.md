@@ -1,4 +1,4 @@
-**Table of contents**
+# Table of contents
 1. [Overview](#overview)
 2. [Prerequisites](#prerequisites)
 3. [Prepare the Data](#prepare-the-data)
