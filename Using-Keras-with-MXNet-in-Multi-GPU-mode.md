@@ -1,3 +1,12 @@
+**Table of contents**
+1. [Overview](#overview)
+2. [Prerequisites](#prerequisites)
+3. [Prepare the Data](#prepare-the-data)
+4. [Build the Model](#build-the-model)
+5. [Compile the Model with Multi-GPU support](#compile-the-model-with-multi-gpu-support)
+6. [Train the Model](#train-the-model)
+7. [References](#references)
+
 # Overview
 
 In this tutorial, we will be using [Keras](https://keras.io/), with MXNet backend, on a GPU machine, to train a Convolutional Neural Network (CNN) model on [CIFAR10 small images dataset](https://www.cs.toronto.edu/~kriz/cifar.html).
