@@ -9,9 +9,13 @@ Steps involved
 2. Install Keras from source - [https://github.com/dmlc/keras](https://github.com/dmlc/keras)
 3. Install MXNet from source - [https://github.com/dmlc/mxnet](https://github.com/dmlc/mxnet)
 
+`Note ` Following installation instructions are tested on Ubuntu 14.04 and 16.04
+
 ### 1.1  Install Keras Dependencies
 
 ```bash
+    $ sudo apt-get update
+    $ sudo apt-get install python-pip
     $ sudo pip install numpy
     $ sudo pip install nose
     $ sudo pip install nose-parameterized
