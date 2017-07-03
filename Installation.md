@@ -9,11 +9,11 @@ Steps involved
 2. Install Keras from source - [https://github.com/dmlc/keras](https://github.com/dmlc/keras)
 3. Install MXNet from source - [https://github.com/dmlc/mxnet](https://github.com/dmlc/mxnet)
 
-`Note:` Following installation instructions are tested on Ubuntu 14.04/16.04 and Mac OS EL Capitan and Sierra.
+`Note:` The following installation instructions are tested on Ubuntu 14.04/16.04 and Mac OS EL Capitan and Sierra.
 
 ### 1.1  Install Keras Dependencies
 
-Install pip, if not already installed, following the [installation instructions here](https://pip.pypa.io/en/stable/installing/).
+You need to install *pip* if not already installed. Then, follow the below installation commands to install Keras dependencies.
 
 ```bash
     $ pip install numpy
