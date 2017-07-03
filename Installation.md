@@ -9,13 +9,13 @@ Steps involved
 2. Install Keras from source - [https://github.com/dmlc/keras](https://github.com/dmlc/keras)
 3. Install MXNet from source - [https://github.com/dmlc/mxnet](https://github.com/dmlc/mxnet)
 
-`Note ` Following installation instructions are tested on Ubuntu 14.04 and 16.04
+`Note:` Following installation instructions are tested on Ubuntu 14.04/16.04 and Mac OS EL Capitan and Sierra.
 
 ### 1.1  Install Keras Dependencies
 
+Install pip, if not already installed, following the [installation instructions here](https://pip.pypa.io/en/stable/installing/).
+
 ```bash
-    $ sudo apt-get update
-    $ sudo apt-get install python-pip
     $ pip install numpy
     $ pip install nose
     $ pip install nose-parameterized
@@ -38,26 +38,25 @@ OR
 
 ### 1.3  Install MXNet from source
 
-`Note` You need to install MXNet from latest source code to get Keras working with MXNet backend. 
+`Note` You need to install MXNet from *latest source code* to get Keras working with MXNet backend.
 
-Follow below installation instructions to build MXNet from source:
-* [Ubuntu](http://mxnet.io/get_started/ubuntu_setup.html#standard-installation)
-* [MacOS](http://mxnet.io/get_started/osx_setup.html)
+Go to MXNet [Installation guide](http://mxnet.io/get_started/install.html), choose "Linux or MacOS", choose "Python", choose "CPU or GPU", choose "Build from Source" and follow the installation guide to build and install MXNet with Python bindings.
 
 ## 2 Configure Keras backend
 
 You should set Keras backend to 'mxnet' to run your Keras code with MXNet backend. You can either set the environment variable or edit the keras config file.
 
-Option 1 - Set environment variable
+`Option 1` Set the environment variable
 
 ```bash
     $ export KERAS_BACKEND=mxnet
 ```
-Option 2 - Edit keras config file
+
+`Option 2` Edit the keras config file
 
 Open "*~/.keras/keras.json*" file and set "*backend=mxnet*".
 
-## 3  Validate Installation
+## 3  Validate the Installation
 
 You can validate the installation by trying to import Keras in Python terminal and verifying that Keras is using *mxnet* backend.
  
