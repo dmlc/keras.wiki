@@ -2,7 +2,7 @@
 
 ## 1  Install Keras with MXNet backend
 
-`Warning` Keras with MXNet backend is still in experimental phase. You can view a list of known issues and missing functionalities [here](https://github.com/dmlc/keras/issues).
+`Warning` Keras with MXNet backend is still in experimental Beta phase. You can view the list of known issues and unsupported functionalities [here](https://github.com/dmlc/keras/issues).
 
 Steps involved
 1. Install Keras dependencies - Numpy, Nose, Tensorflow and Theano
@@ -16,11 +16,15 @@ Steps involved
 ```bash
     $ sudo apt-get update
     $ sudo apt-get install python-pip
-    $ sudo pip install numpy
-    $ sudo pip install nose
-    $ sudo pip install nose-parameterized
-    $ sudo pip install Theano
-    $ sudo pip install tensorflow
+    $ pip install numpy
+    $ pip install nose
+    $ pip install nose-parameterized
+    $ pip install Theano
+
+    # Refer https://www.tensorflow.org/install/ for more detailed Tensorflow installation instructions. 
+    $ pip install tensorflow  # For CPU machines
+OR
+    $ pip install tensorflow-gpu # For GPU machines
 ```
 ### 1.2  Install Keras from source
 
