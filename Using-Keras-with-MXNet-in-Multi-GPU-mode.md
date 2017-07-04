@@ -15,7 +15,7 @@ In this tutorial, we will use [Keras](https://keras.io/), with MXNet backend, on
 
 # Objective
 
-The main objective of this tutorial is to show how to use multiple GPUs for training the neural network using Keras with MXNet backend.
+The main objective of this tutorial is to show *how to use multiple GPUs for training the neural network using Keras with MXNet backend*.
 
 If you are already a user of Keras and just want to know how to use multiple GPUs for your model training with MXNet backend, it is as simple as compiling the model by specifying the list of GPU IDs to be used for model training.
 
