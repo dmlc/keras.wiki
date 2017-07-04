@@ -1,17 +1,37 @@
 # Table of contents
+
 1. [Overview](#overview)
-2. [Prerequisites](#prerequisites)
-3. [Prepare the Data](#prepare-the-data)
-4. [Build the Model](#build-the-model)
-5. [Compile the Model with Multi-GPU support](#compile-the-model-with-multi-gpu-support)
-6. [Train the Model](#train-the-model)
-7. [References](#references)
+2. [Objective](#objective)
+3. [Prerequisites](#prerequisites)
+4. [Prepare the Data](#prepare-the-data)
+5. [Build the Model](#build-the-model)
+6. [Compile the Model with Multi-GPU support](#compile-the-model-with-multi-gpu-support)
+7. [Train the Model](#train-the-model)
+8. [References](#references)
 
 # Overview
 
-In this tutorial, we will use [Keras](https://keras.io/), with MXNet backend, on a GPU machine, to train a Convolutional Neural Network (CNN) model on [CIFAR10 small images dataset](https://www.cs.toronto.edu/~kriz/cifar.html).
+In this tutorial, we will use [Keras](https://keras.io/), with MXNet backend, on a multi-GPU machine, to train a Convolutional Neural Network (CNN) model on [CIFAR10 small images dataset](https://www.cs.toronto.edu/~kriz/cifar.html).
+
+# Objective
 
 The main objective of this tutorial is to show how to use multiple GPUs for training the neural network using Keras with MXNet backend.
+
+If you are already a user of Keras and just want to know how to use multiple GPUs for your model training with MXNet backend, it is as simple as compiling the model by specifying the list of GPU IDs to be used for model training.
+
+Example, for training with 4 GPUs, we compile the model with *context* set to a list - *[gpu(0), gpu(1), gpu(2), gpu(3)]*
+
+```python
+# Compile the model by specifying context with list of GPU IDs to be used during training.
+gpu_list = ["gpu(0)", "gpu(1)", "gpu(2)", "gpu(3)"] 
+model.compile(loss='categorical_crossentropy',
+              optimizer=opt,
+              metrics=['accuracy'], context=gpu_list)
+```
+
+That's it! MXNet backend will use 4 GPUs for training your model!
+
+Below is the more detailed tutorial to train a Convolutional Neural Network (CNN) model on [CIFAR10 small images dataset](https://www.cs.toronto.edu/~kriz/cifar.html) using Keras with MXNet backend.
 
 # Prerequisites
 
@@ -19,7 +39,7 @@ The main objective of this tutorial is to show how to use multiple GPUs for trai
 2. Keras
 3. MXNet with GPU support
 
-Follow the step by step instructions [here](https://github.com/dmlc/keras/wiki/Installation) to set up the prerequisites.
+Follow the step by step installation instructions [here](https://github.com/dmlc/keras/wiki/Installation) to set up your machine with Keras with MXNet backend.
 
 # Prepare the Data
 
