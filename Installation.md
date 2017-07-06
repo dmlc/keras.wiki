@@ -3,7 +3,7 @@
 `Warning` Keras with MXNet backend is still in experimental Beta phase. You can view the list of known issues and unsupported functionalities [here](https://github.com/dmlc/keras/issues).
 
 Steps involved
-1. Install Keras dependencies - Numpy, Nose, TensorFlow and Theano (TensorFlow and Theano is required for running tests)
+1. Install Keras dependencies - Numpy, Nose, TensorFlow and Theano (TensorFlow and Theano are required for running tests)
 2. Install Keras from source - [https://github.com/dmlc/keras](https://github.com/dmlc/keras)
 3. Install MXNet from source - [https://github.com/dmlc/mxnet](https://github.com/dmlc/mxnet)
 
