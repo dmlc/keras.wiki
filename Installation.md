@@ -4,8 +4,9 @@
 
 Steps involved
 1. Install Keras dependencies - Numpy, Nose, TensorFlow and Theano (TensorFlow and Theano are required for running tests)
-2. Install Keras from source - [https://github.com/dmlc/keras](https://github.com/dmlc/keras)
-3. Install MXNet from source - [https://github.com/dmlc/mxnet](https://github.com/dmlc/mxnet)
+2. Install CUDA and cuDNN - This is required only if you are installing on a GPU machine.
+3. Install Keras from source - [https://github.com/dmlc/keras](https://github.com/dmlc/keras)
+4. Install MXNet from source - [https://github.com/dmlc/mxnet](https://github.com/dmlc/mxnet)
 
 `Note:` The following installation instructions are tested on Ubuntu 14.04/16.04 and Mac OS EL Capitan and Sierra.
 
@@ -24,7 +25,18 @@ You need to install *pip* if not already installed. Then, follow the below insta
 OR
     $ pip install tensorflow-gpu # For GPU machines
 ```
-## 1.2       Install Keras from source
+## 1.2       Install CUDA and cuDNN
+
+Install the following NVIDIA libraries to setup with GPU support:
+
+1. Install CUDA 8.0 following the NVIDIA's [installation guide](http://docs.nvidia.com/cuda/cuda-installation-guide-linux/).
+2. Install cuDNN 5 for CUDA 8.0 following the NVIDIA's [installation guide](https://developer.nvidia.com/cudnn). You may need to register with NVIDIA for downloading the cuDNN library.
+
+**Note:** Make sure to add CUDA install path to `LD_LIBRARY_PATH`.
+
+Example - *export LD_LIBRARY_PATH=/usr/local/cuda/lib64/:$LD_LIBRARY_PATH*
+ 
+## 1.3       Install Keras from source
 
 ```bash
     # Clone keras repo to ~/keras directory
@@ -34,7 +46,7 @@ OR
     $ sudo python setup.py install
 ```
 
-## 1.3       Install MXNet from source
+## 1.4       Install MXNet from source
 
 `Note` You need to install MXNet from *latest source code* to get Keras working with MXNet backend.
 
