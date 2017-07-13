@@ -27,7 +27,7 @@ OR
 ```
 ## 1.2 Install CUDA and cuDNN
 
-`Note:` Skip to [step 1.3](#1.3-Install-Keras-from-source] if you are setting up a CPU machine.
+`Note:` Skip to [step 1.3](#13-Install-Keras-from-source) if you are setting up a CPU machine.
 
 Install the following NVIDIA libraries to setup with GPU support:
 
