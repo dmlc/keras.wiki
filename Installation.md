@@ -1,4 +1,4 @@
-# 1       Install Keras with MXNet backend
+# 1 Install Keras with MXNet backend
 
 `Warning` Keras with MXNet backend is still in experimental Alpha phase. You can view the detailed list of known issues and unsupported functionalities in the release notes [here](https://github.com/dmlc/keras/releases/tag/alpha).
 
@@ -10,7 +10,7 @@ Steps involved
 
 `Note:` The following installation instructions are tested on Ubuntu 14.04/16.04 and Mac OS EL Capitan and Sierra.
 
-## 1.1       Install Keras Dependencies
+## 1.1 Install Keras Dependencies
 
 You need to install *pip* if not already installed. Then, follow the below installation commands to install Keras dependencies.
 
@@ -25,7 +25,9 @@ You need to install *pip* if not already installed. Then, follow the below insta
 OR
     $ pip install tensorflow-gpu # For GPU machines
 ```
-## 1.2       Install CUDA and cuDNN
+## 1.2 Install CUDA and cuDNN
+
+`Note:` Skip to [step 1.3](#1.3-Install-Keras-from-source] if you are setting up a CPU machine.
 
 Install the following NVIDIA libraries to setup with GPU support:
 
@@ -34,9 +36,39 @@ Install the following NVIDIA libraries to setup with GPU support:
 
 **Note:** Make sure to add CUDA install path to `LD_LIBRARY_PATH`.
 
-Example - *export LD_LIBRARY_PATH=/usr/local/cuda/lib64/:$LD_LIBRARY_PATH*
+For Example on Ubuntu machine, if you have downloaded CUDA debian package (`cuda-repo-ubuntu1604_8.0.61-1_amd64.deb`) and cuDNN 5.1 library (`cudnn-8.0-linux-x64-v5.1.tgz`), below are set of commands you run to setup CUDA and cuDNN.
+
+```bash
+
+#  Setup CUDA 8.0.
+$  sudo apt-get update
+$  sudo apt-get install build-essential
+$  sudo apt-get install linux-headers-$(uname -r)
+#  Assuming you have downloaded CUDA deb package from https://developer.nvidia.com/cuda-downloads
+$  sudo dpkg -i cuda-repo-ubuntu1604_8.0.61-1_amd64.deb
+$  sudo apt-get update
+$  sudo apt-get install cuda
+
+$  export CUDA_HOME=/usr/local/cuda-8.0
+$  PATH=${CUDA_HOME}/bin:${PATH}
+$  export PATH
+$  export LD_LIBRARY_PATH=/usr/local/cuda/lib64/:$LD_LIBRARY_PATH
+
+#  Setup cuDNN 5.1 for CUDA 8.0.
+#  Assuming you have registered with NVIDA and downloaded cuDNN 5.1 for CUDA 8 from https://developer.nvidia.com/cudnn
+$  tar -xvzf cudnn-8.0-linux-x64-v5.1.tgz
+$  sudo cp cuda/include/cudnn.h /usr/local/cuda/include/
+$  sudo cp cuda/lib64/* /usr/local/cuda/lib64/
+```
+
+You can verify your CUDA setup with following commands.
+
+```bash
+$  nvcc --version
+$  nvidia-smi
+```
  
-## 1.3       Install Keras from source
+## 1.3 Install Keras from source
 
 ```bash
     # Clone keras repo to ~/keras directory
@@ -46,13 +78,13 @@ Example - *export LD_LIBRARY_PATH=/usr/local/cuda/lib64/:$LD_LIBRARY_PATH*
     $ sudo python setup.py install
 ```
 
-## 1.4       Install MXNet from source
+## 1.4 Install MXNet from source
 
 `Note` You need to install MXNet from *latest source code* to get Keras working with MXNet backend.
 
 Go to MXNet [Installation guide](http://mxnet.io/get_started/install.html), choose "Linux or MacOS", choose "Python", choose "CPU or GPU", choose "Build from Source" and follow the installation guide to build and install MXNet with Python bindings.
 
-# 2       Configure Keras backend
+# 2 Configure Keras backend
 
 You should set Keras backend to 'mxnet' to run your Keras code with MXNet backend. You can either set the environment variable or edit the keras config file.
 
@@ -66,7 +98,7 @@ You should set Keras backend to 'mxnet' to run your Keras code with MXNet backen
 
 Open "*~/.keras/keras.json*" file and set "*backend=mxnet*".
 
-# 3       Validate the Installation
+# 3 Validate the Installation
 
 You can validate the installation by trying to import Keras in Python terminal and verifying that Keras is using *mxnet* backend.
  
