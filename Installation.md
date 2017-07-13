@@ -1,3 +1,12 @@
+# Table of Contents
+1. [Install Keras with MXNet backend](#1-install-keras-with-mxnet-backend)
+    1. [Install Keras Dependencies](#11-install-keras-dependencies)
+    2. [Install CUDA and cuDNN](#12-install-cuda-and-cudnn)
+    3. [Install Keras](#13-install-keras-from-source)
+    4. [Install MXNet](#14-install-mxnet-from-source)
+2. [Configure Keras backend](#2-configure-keras-backend)
+3. [Validate the Installation](#3-validate-the-installation)
+
 # 1 Install Keras with MXNet backend
 
 `Warning` Keras with MXNet backend is still in experimental Alpha phase. You can view the detailed list of known issues and unsupported functionalities in the release notes [here](https://github.com/dmlc/keras/releases/tag/alpha).
@@ -27,7 +36,7 @@ OR
 ```
 ## 1.2 Install CUDA and cuDNN
 
-`Note:` Skip to [step 1.3](#13-Install-Keras-from-source) if you are setting up a CPU machine.
+`Note:` Skip to [step 1.3](#13-install-keras-from-source) if you are setting up a CPU machine.
 
 Install the following NVIDIA libraries to setup with GPU support:
 
