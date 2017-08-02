@@ -1,42 +1,56 @@
 # Table of Contents
+
 1. [Install Keras with MXNet backend](#1-install-keras-with-mxnet-backend)
-    1. [Install Keras Dependencies](#11-install-keras-dependencies)
-    2. [Install CUDA and cuDNN](#12-install-cuda-and-cudnn)
-    3. [Install Keras](#13-install-keras-from-source)
-    4. [Install MXNet](#14-install-mxnet-from-source)
+    1. [CPU Setup](#11-cpu-setup)
+    2. [GPU Setup](#12-gpu-setup)
 2. [Configure Keras backend](#2-configure-keras-backend)
 3. [Validate the Installation](#3-validate-the-installation)
 
 # 1 Install Keras with MXNet backend
 
-`Warning` Keras with MXNet backend is still in experimental Alpha phase. You can view the detailed list of known issues and unsupported functionalities in the release notes [here](https://github.com/dmlc/keras/releases/tag/alpha).
+`Warning` Keras with MXNet backend is still in experimental Beta phase. You can view the detailed list of known issues and unsupported functionalities in the release notes [here](https://github.com/dmlc/keras/releases/tag/alpha).
 
 Steps involved
-1. Install Keras dependencies - Numpy, Nose, TensorFlow and Theano (TensorFlow and Theano are required for running tests)
+1. Install Keras dependencies - Numpy and Nose
 2. Install CUDA and cuDNN - This is required only if you are installing on a GPU machine.
-3. Install Keras from source - [https://github.com/dmlc/keras](https://github.com/dmlc/keras)
-4. Install MXNet from source - [https://github.com/dmlc/mxnet](https://github.com/dmlc/mxnet)
+3. Install MXNet - [https://github.com/apache/incubator-mxnet](https://github.com/apache/incubator-mxnet)
+4. Install Keras with MXNet backend - [https://github.com/dmlc/keras](https://github.com/dmlc/keras)
 
 `Note:` The following installation instructions are tested on Ubuntu 14.04/16.04 and Mac OS EL Capitan and Sierra.
 
-## 1.1 Install Keras Dependencies
+## 1.1 CPU Setup
 
-You need to install *pip* if not already installed. Then, follow the below installation commands to install Keras dependencies.
+### Install dependencies
 
 ```bash
-    $ pip install numpy
-    $ pip install nose
-    $ pip install nose-parameterized
-    $ pip install Theano
-
-    # Refer https://www.tensorflow.org/install/ for more detailed Tensorflow installation instructions. 
-    $ pip install tensorflow  # For CPU machines
-OR
-    $ pip install tensorflow-gpu # For GPU machines
+    $ pip install numpy --user
+    $ pip install nose --user
+    $ pip install nose-parameterized --user
 ```
-## 1.2 Install CUDA and cuDNN
+### Install MXNet
 
-`Note:` Skip to [step 1.3](#13-install-keras-from-source) if you are setting up a CPU machine.
+```bash
+    # Using --pre to get latest nightly pip build of mxnet
+    $ pip install mxnet --pre --user
+```
+
+### Install Keras with MXNet backend
+
+```bash
+    $ pip install keras-mxnet --user
+```
+
+## 1.2 GPU Setup
+
+### Install dependencies
+
+```bash
+    $ pip install numpy --user
+    $ pip install nose --user
+    $ pip install nose-parameterized --user
+```
+
+### Install CUDA and cuDNN
 
 Install the following NVIDIA libraries to setup with GPU support:
 
@@ -76,22 +90,19 @@ You can verify your CUDA setup with following commands.
 $  nvcc --version
 $  nvidia-smi
 ```
- 
-## 1.3 Install Keras from source
+
+### Install MXNet
 
 ```bash
-    # Clone keras repo to ~/keras directory
-    $ git clone https://github.com/dmlc/keras.git ~/keras --recursive
-    # Install Keras
-    $ cd ~/keras
-    $ sudo python setup.py install
+    # Using --pre to get latest nightly pip build of mxnet
+    $ pip install mxnet-cu80 --pre --user
 ```
 
-## 1.4 Install MXNet from source
+### Install Keras with MXNet backend
 
-`Note` You need to install MXNet from *latest source code* to get Keras working with MXNet backend.
-
-Go to MXNet [Installation guide](http://mxnet.io/get_started/install.html), choose "Linux or MacOS", choose "Python", choose "CPU or GPU", choose "Build from Source" and follow the installation guide to build and install MXNet with Python bindings.
+```bash
+    $ pip install keras-mxnet --user
+```
 
 # 2 Configure Keras backend
 
