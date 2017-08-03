@@ -148,7 +148,41 @@ Your output should look something like below.
 
 ```
 
+    Using MXNet backend.
+    60000 train samples
+    10000 test samples
+    ____________________________________________________________________________________________________
+    Layer (type)                     Output Shape          Param #     Connected to                     
+    ====================================================================================================
+    dense_1 (Dense)                  (None, 512)           401920      dense_input_1[0][0]              
+    ____________________________________________________________________________________________________
+    activation_1 (Activation)        (None, 512)           0           dense_1[0][0]                    
+    ____________________________________________________________________________________________________
+    dropout_1 (Dropout)              (None, 512)           0           activation_1[0][0]               
+    ____________________________________________________________________________________________________
+    dense_2 (Dense)                  (None, 512)           262656      dropout_1[0][0]                  
+    ____________________________________________________________________________________________________
+    activation_2 (Activation)        (None, 512)           0           dense_2[0][0]                    
+    ____________________________________________________________________________________________________
+    dropout_2 (Dropout)              (None, 512)           0           activation_2[0][0]               
+    ____________________________________________________________________________________________________
+    dense_3 (Dense)                  (None, 10)            5130        dropout_2[0][0]                  
+    ____________________________________________________________________________________________________
+    activation_3 (Activation)        (None, 10)            0           dense_3[0][0]                    
+    ====================================================================================================
+    Total params: 669,706
+    Trainable params: 669,706
+    Non-trainable params: 0
+    ____________________________________________________________________________________________________
+    Train on 60000 samples, validate on 10000 samples
+    Epoch 1/20
+    /home/ubuntu/.local/lib/python2.7/site-packages/mxnet/module/bucketing_module.py:368: UserWarning: Optimizer created manually outside Module but rescale_grad is not normalized to 1.0/batch_size/num_workers (1.0 vs. 0.0078125). Is this intended?
+      force_init=force_init)
+    60000/60000 [==============================] - 98s - loss: 1.2175 - acc: 0.6823 - val_loss: 0.5459 - val_acc: 0.8675
+    Epoch 2/20
+    43136/60000 [====================>.........] - ETA: 25s - loss: 0.5554 - acc: 0.8458 
 ```
+
 Congratulations! You have successfully installed MXNet, Keras with MXNet backend and trained your first model!
 
 # 5 Next Steps
