@@ -5,6 +5,8 @@
     2. [GPU Setup](#12-gpu-setup)
 2. [Configure Keras backend](#2-configure-keras-backend)
 3. [Validate the Installation](#3-validate-the-installation)
+4. [Train a simple handwritten digit recognition model](#4-train-a-simple-handwritten-digit-recognition-model)
+5. [Next Steps](#5-next-steps) 
 
 # 1 Install Keras with MXNet backend
 
@@ -127,3 +129,31 @@ You can validate the installation by trying to import Keras in Python terminal a
     >>> import keras as k
         Using mxnet backend
 ```
+Next, get hands-on by training a simple Multi Layer Perceptron (MLP) model for handwritten digit recognition using MNIST dataset.
+
+# 4 Train a simple handwritten digit recognition model
+
+In this section, to verify the installation, let us get more hands on training a simple Multi Layer Perceptron (MLP) model for handwritten digit recognition using MNIST dataset.
+
+dmlc/keras repository already consists of code to train the model. For simplicity, we only submit the model training job as a black box to see the training in action and do not focus on teaching what the model does.
+
+```bash
+    # Download the dmlc/keras code base.
+    $ git clone --recursive https://github.com/dmlc/keras
+
+    # Launch the model training job.
+    $ python keras/examples/mnist_mlp.py
+```
+Your output should look something like below.
+
+```
+
+```
+Congratulations! You have successfully installed MXNet, Keras with MXNet backend and trained your first model!
+
+# 5 Next Steps
+
+* Read the Keras documentation at [Keras.io](https://keras.io/).
+* For more examples explore [keras/examples](https://github.com/dmlc/keras/tree/master/examples) directory.
+* Tutorial on how to use multiple GPUs with MXNet backend - [Multi GPU training with Keras and MXNet](https://github.com/dmlc/keras/wiki/Using-Keras-with-MXNet-in-Multi-GPU-mode)
+
