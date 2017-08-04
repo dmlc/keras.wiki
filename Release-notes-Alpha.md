@@ -40,7 +40,7 @@
 
 ## Contributions
 
-Thanks to all contributors who made significant contributions to get MXNet backend for Keras - @howard0su, @yajiedesign, @piiswrong, @wayao
+Thanks to all contributors who made significant contributions to get MXNet backend for Keras - @howard0su, @yajiedesign, @piiswrong, @kevinthesun
 
 # Other Resources and Getting Started
 
