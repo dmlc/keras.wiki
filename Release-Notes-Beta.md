@@ -1,5 +1,3 @@
-**<<<<<<<<<< work in progress document >>>>>>>>>>>>**
-
 # Beta
 
 # Release Notes: Keras 1.2.2 with MXNet Backend 
