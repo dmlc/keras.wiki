@@ -33,7 +33,7 @@ Steps involved
 
 ```bash
     # Using --pre to get latest nightly pip build of mxnet
-    $ pip install mxnet --pre --user
+    $ pip install mxnet==0.11.0.rc1 --user
 ```
 
 ### Install Keras with MXNet backend
@@ -97,7 +97,7 @@ $  nvidia-smi
 
 ```bash
     # Using --pre to get latest nightly pip build of mxnet
-    $ pip install mxnet-cu80 --pre --user
+    $ pip install mxnet-cu80==0.11.0.rc1 --user
 ```
 
 ### Install Keras with MXNet backend
