@@ -8,7 +8,7 @@
 2. Easy to use multi-GPU training with MXNet backend.
 3. High-performance model training and prediction in Keras with MXNet backend.
 4. pip package for keras-mxnet: pip install keras-mxnet
-5. 
+
 
 ## Unsupported Functionalities
 
