@@ -32,8 +32,7 @@ Steps involved
 ### Install MXNet
 
 ```bash
-    # Using --pre to get latest nightly pip build of mxnet
-    $ pip install mxnet==0.11.0.rc1 --user
+    $ pip install mxnet --user
 ```
 
 ### Install Keras with MXNet backend
@@ -96,8 +95,8 @@ $  nvidia-smi
 ### Install MXNet
 
 ```bash
-    # Using --pre to get latest nightly pip build of mxnet
-    $ pip install mxnet-cu80==0.11.0.rc1 --user
+    # If you use CUDA8. If CUDA9, use, mxnet-cu90
+    $ pip install mxnet-cu80
 ```
 
 ### Install Keras with MXNet backend
